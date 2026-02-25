@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Keyboard</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container d-flex align-items-center justify-content-center p-0">
+        <div class="keyboard-card">
+            <!-- feature row: sound + rgb buttons (NO OTHER CHANGES) -->
+            <div class="feature-bar">
+                <button class="feature-btn sound-toggle" id="soundToggleBtn">🔊 Sound</button>
+                <button class="feature-btn" id="rgbToggleBtn">🌈 RGB Backlit</button>
+            </div>
+
+            <div class="io-panel">
+                <div id="keyboardOutput" class="form-control" aria-label="Keyboard text output" role="textbox"
+                    contenteditable="false"></div>
+            </div>
+
+            <div class="keyboard-grid" id="keyboardContainer">
+                <!-- row 1 numbers/symbols -->
+                <div class="key-row">
+                    <button class="key" data-key="`">`</button>
+                    <button class="key" data-key="1">1</button>
+                    <button class="key" data-key="2">2</button>
+                    <button class="key" data-key="3">3</button>
+                    <button class="key" data-key="4">4</button>
+                    <button class="key" data-key="5">5</button>
+                    <button class="key" data-key="6">6</button>
+                    <button class="key" data-key="7">7</button>
+                    <button class="key" data-key="8">8</button>
+                    <button class="key" data-key="9">9</button>
+                    <button class="key" data-key="0">0</button>
+                    <button class="key key-special" data-key="-">-</button>
+                    <button class="key key-special" data-key="=">=</button>
+                    <button class="key key-wide key-special" data-key="backspace" id="backspaceKey">⌫</button>
+                </div>
+                <!-- row 2 qwerty -->
+                <div class="key-row">
+                    <button class="key key-wide" data-key="q">Q</button>
+                    <button class="key" data-key="w">W</button>
+                    <button class="key" data-key="e">E</button>
+                    <button class="key" data-key="r">R</button>
+                    <button class="key" data-key="t">T</button>
+                    <button class="key" data-key="y">Y</button>
+                    <button class="key" data-key="u">U</button>
+                    <button class="key" data-key="i">I</button>
+                    <button class="key" data-key="o">O</button>
+                    <button class="key" data-key="p">P</button>
+                    <button class="key key-special" data-key="[">[</button>
+                    <button class="key key-special" data-key="]">]</button>
+                    <button class="key key-extra-wide key-special" data-key="\\">\</button>
+                </div>
+                <!-- row 3 asdf -->
+                <div class="key-row">
+                    <button class="key key-extra-wide key-special" data-key="caps" id="capsKey">Caps ⇪ <span
+                            class="caps-indicator" id="capsIndicator"></span></button>
+                    <button class="key" data-key="a">A</button>
+                    <button class="key" data-key="s">S</button>
+                    <button class="key" data-key="d">D</button>
+                    <button class="key" data-key="f">F</button>
+                    <button class="key" data-key="g">G</button>
+                    <button class="key" data-key="h">H</button>
+                    <button class="key" data-key="j">J</button>
+                    <button class="key" data-key="k">K</button>
+                    <button class="key" data-key="l">L</button>
+                    <button class="key key-special" data-key=";">;</button>
+                    <button class="key key-special" data-key="'">'</button>
+                    <button class="key key-extra-wide key-special key-enter" data-key="enter" id="enterKey">↵
+                        Enter</button>
+                </div>
+                <!-- row 4 zxcv -->
+                <div class="key-row">
+                    <button class="key key-extra-wide key-special" data-key="shift" id="shiftKeyLeft">⇧ Shift</button>
+                    <button class="key" data-key="z">Z</button>
+                    <button class="key" data-key="x">X</button>
+                    <button class="key" data-key="c">C</button>
+                    <button class="key" data-key="v">V</button>
+                    <button class="key" data-key="b">B</button>
+                    <button class="key" data-key="n">N</button>
+                    <button class="key" data-key="m">M</button>
+                    <button class="key key-special" data-key=",">,</button>
+                    <button class="key key-special" data-key=".">.</button>
+                    <button class="key key-special" data-key="/">/</button>
+                    <button class="key key-extra-wide key-special" data-key="shift" id="shiftKeyRight">⇧ Shift</button>
+                </div>
+                <!-- row 5 space bar + ctrl alt etc -->
+                <div class="key-row">
+                    <button class="key key-special" data-key="ctrl">Ctrl</button>
+                    <button class="key key-special" data-key="alt">Alt</button>
+                    <button class="key key-space" data-key=" ">␣</button>
+                    <button class="key key-special" data-key="alt">Alt</button>
+                    <button class="key key-special" data-key="ctrl">Ctrl</button>
+                </div>
+            </div>
+            <div class="bottom-tip">
+                © 2026 | Keyboard WebPage | ❤️ By Rohit 
+            </div>
+        </div>
+    </div>
+
+    <!-- tiny audio snippet : Web Audio API (no external file) -->
+    <script>
+        (function () {
+            // -------------------- SOUND (click) --------------------
+            let soundEnabled = true;
+            const soundBtn = document.getElementById('soundToggleBtn');
+            // create a web audio context (only when needed, but init on first user gesture)
+            let audioCtx = null;
+            let gainNode = null;
+
+            function initAudio() {
+                if (audioCtx) return;
+                try {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    gainNode = audioCtx.createGain();
+                    gainNode.gain.value = 0.15; // soft click
+                    gainNode.connect(audioCtx.destination);
+                } catch (e) {
+                    console.warn('web audio not supported');
+                }
+            }
+
+            function playClickSound() {
+                if (!soundEnabled) return;
+                if (!audioCtx) {
+                    initAudio();
+                }
+                if (!audioCtx) return;
+                // resume if suspended (browsers require user interaction)
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().then(() => { generateClick(); });
+                } else {
+                    generateClick();
+                }
+                function generateClick() {
+                    try {
+                        const now = audioCtx.currentTime;
+                        const osc = audioCtx.createOscillator();
+                        const oscGain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.value = 600;
+                        oscGain.gain.setValueAtTime(0.1, now);
+                        oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+                        osc.connect(oscGain);
+                        oscGain.connect(gainNode);
+                        osc.start(now);
+                        osc.stop(now + 0.05);
+                    } catch (e) { }
+                }
+            }
+
+            // toggle sound
+            soundBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                soundEnabled = !soundEnabled;
+                soundBtn.innerHTML = soundEnabled ? '🔊 Sound' : '🔇 Sound';
+                soundBtn.classList.toggle('muted', !soundEnabled);
+                // pre-init audio on first enable with user gesture
+                if (soundEnabled && !audioCtx) initAudio();
+            });
+
+            // -------------------- RGB backlit toggle --------------------
+            const rgbBtn = document.getElementById('rgbToggleBtn');
+            let rgbActive = false;
+            const allKeys = document.querySelectorAll('.key');
+
+            rgbBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                rgbActive = !rgbActive;
+                if (rgbActive) {
+                    allKeys.forEach(k => k.classList.add('rgb-lit'));
+                    rgbBtn.classList.add('rgb-active');
+                    rgbBtn.innerHTML = '🌈 RGB On';
+                } else {
+                    allKeys.forEach(k => k.classList.remove('rgb-lit'));
+                    rgbBtn.classList.remove('rgb-active');
+                    rgbBtn.innerHTML = '🌈 RGB Off';
+                }
+            });
+
+            // -------------------- EXISTING KEYBOARD LOGIC (unchanged) --------------------
+            const outputEl = document.getElementById('keyboardOutput');
+            let caps = false;
+            let shift = false;
+            const capsIndicator = document.getElementById('capsIndicator');
+            const shiftLeft = document.getElementById('shiftKeyLeft');
+            const shiftRight = document.getElementById('shiftKeyRight');
+
+            // store lower/upper metadata
+            allKeys.forEach(btn => {
+                const keyVal = btn.getAttribute('data-key');
+                if (keyVal && keyVal.length === 1 && /[a-zA-Z]/.test(keyVal)) {
+                    const upper = keyVal.toUpperCase();
+                    const lower = keyVal.toLowerCase();
+                    btn.dataset.upper = upper;
+                    btn.dataset.lower = lower;
+                    btn.textContent = upper;   // show uppercase default
+                }
+            });
+
+            function updateCapsIndicator() {
+                if (caps) capsIndicator.classList.add('active-caps');
+                else capsIndicator.classList.remove('active-caps');
+            }
+
+            function updateShiftVisual() {
+                if (shift) {
+                    shiftLeft.classList.add('active-key');
+                    shiftRight.classList.add('active-key');
+                } else {
+                    shiftLeft.classList.remove('active-key');
+                    shiftRight.classList.remove('active-key');
+                }
+            }
+
+            function getCharFromButton(btn) {
+                if (!btn.dataset.lower || !btn.dataset.upper) {
+                    const d = btn.getAttribute('data-key');
+                    return d === ' ' ? ' ' : d;
+                }
+                if (shift && caps) return btn.dataset.lower;
+                else if (shift || caps) return btn.dataset.upper;
+                else return btn.dataset.lower;
+            }
+
+            function insertCharacter(char) {
+                if (char === null) return;
+                outputEl.innerText += char;
+            }
+            function backspace() {
+                outputEl.innerText = outputEl.innerText.slice(0, -1);
+            }
+            function insertNewline() {
+                outputEl.innerText += '\n';
+            }
+
+            function refreshKeyLabels() {
+                allKeys.forEach(btn => {
+                    if (btn.dataset.lower && btn.dataset.upper) {
+                        if ((shift && caps) || (!shift && !caps)) {
+                            btn.textContent = btn.dataset.lower;
+                        } else {
+                            btn.textContent = btn.dataset.upper;
+                        }
+                    }
+                });
+            }
+
+            function afterStateChange() {
+                refreshKeyLabels();
+                updateCapsIndicator();
+                updateShiftVisual();
+            }
+
+            // master click listener (preserves existing behavior + sound)
+            function masterListener(e) {
+                const btn = e.currentTarget;
+                const key = btn.getAttribute('data-key');
+
+                // visual press effect
+                btn.classList.add('active-key');
+                setTimeout(() => btn.classList.remove('active-key'), 120);
+
+                // play sound (NEW, integrated without breaking anything)
+                playClickSound();
+
+                // special keys
+                if (key === 'backspace') { backspace(); return; }
+                if (key === 'enter') { insertNewline(); return; }
+                if (key === 'caps') {
+                    caps = !caps;
+                    afterStateChange();
+                    return;
+                }
+                if (key === 'shift') {
+                    shift = !shift;
+                    afterStateChange();
+                    return;
+                }
+                if (key === 'ctrl' || key === 'alt') { return; }
+
+                const char = getCharFromButton(btn);
+                if (char) insertCharacter(char);
+
+                if (shift) {
+                    shift = false;
+                    afterStateChange();
+                }
+            }
+
+            // remove any previous listeners (clean) and attach master
+            allKeys.forEach(btn => {
+                btn.removeEventListener('click', masterListener);
+                btn.addEventListener('click', masterListener);
+                // keep touch friendly
+                btn.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+            });
+
+            // initial UI state
+            afterStateChange();
+            outputEl.innerText = '';
+        })();
+    </script>
+</body>
+
+</html>
